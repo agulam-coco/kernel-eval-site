@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Three step signup</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Signup (fake)</h1><div id="root"></div>
+<script>
+const code = p => p + "-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, "0")).join("");
+
+const root = document.getElementById("root"), ref = code("REF"), data = {};
+const later = html => { root.innerHTML = "<p>Loading...</p>"; setTimeout(() => { root.innerHTML = html(); wire(); }, 1500); };
+function step1() { return `<h2>Step 1 of 3</h2><label>Full name <input id="name"></label> <button id="next1">Next</button>`; }
+function step2() { return `<h2>Step 2 of 3</h2><p>Your reference number is <strong id="ref">${ref}</strong></p>
+  <label>Plan <select id="plan"><option value="">Choose</option><option value="solo">Solo</option><option value="team">Team</option></select></label>
+  <button id="next2">Next</button>`; }
+function step3() { return `<h2>Step 3 of 3</h2><label>Reference number <input id="ref-input"></label>
+  <label><input type="checkbox" id="agree"> I agree</label> <button id="finish">Finish</button><p id="error"></p>`; }
+function wire() {
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+  on("next1", () => { data.name = document.getElementById("name").value.trim(); if (data.name) later(step2); });
+  on("next2", () => { data.plan = document.getElementById("plan").value; if (data.plan) later(step3); });
+  on("finish", () => {
+    if (document.getElementById("ref-input").value.trim() !== ref || !document.getElementById("agree").checked)
+      { document.getElementById("error").textContent = "Check the reference number and the box."; return; }
+    later(() => `<p id="done">Confirmed for ${data.name.replace(/[<>&]/g, "")} (${data.plan}). Confirmation code: <strong id="confirmation">${code("CONF")}</strong></p>`);
+  });
+}
+later(step1);
+</script>
+</body>
+</html>

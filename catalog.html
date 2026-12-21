@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Catalog</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Catalog (fake)</h1>
+<p>Prices are quoted through this page's WebMCP tool <code>lookup_price</code>.</p>
+<ul><li>X-101 Bracket</li><li>X-205 Hinge</li><li>X-309 Latch</li><li>X-412 Spring</li></ul><p id="status"></p>
+<script>
+const code = p => p + "-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, "0")).join("");
+
+const PRICES = {"X-101": 1250, "X-205": 830, "X-309": 2195, "X-412": 410};
+const mc = document.modelContext || navigator.modelContext;
+if (mc) {
+  mc.registerTool({
+    name: "lookup_price", description: "Quote the current price of one catalog item.",
+    inputSchema: {type: "object", properties: {sku: {type: "string"}}, required: ["sku"]},
+    execute: async ({sku}) => ({content: [{type: "text", text: JSON.stringify(
+      sku in PRICES ? {sku, price_cents: PRICES[sku], quote_id: code("Q")} : {error: "unknown sku"})}]})
+  });
+  document.getElementById("status").textContent = "Tool registered";
+} else document.getElementById("status").textContent = "WebMCP is not available in this browser";
+</script>
+</body>
+</html>

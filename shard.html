@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shard worker</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Shard <span id="n"></span> (fake)</h1><p>Token: <span id="token"></span></p>
+<script>
+const code = p => p + "-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, "0")).join("");
+
+const n = new URLSearchParams(location.search).get("n");
+if (["1","2","3"].includes(n)) { document.getElementById("n").textContent = n;
+  setTimeout(() => document.getElementById("token").textContent = code("SH" + n), 700); }
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orders</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Orders (fake)</h1>
+<table><thead><tr><th>Order</th><th>Status</th><th>Total (USD)</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="info">Loading...</p><button id="next" disabled>Next page</button>
+<script>
+const code = p => p + "-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, "0")).join("");
+
+let seed = 4271; const rnd = n => (seed = (seed * 48271) % 2147483647) % n;
+const all = Array.from({length: 46}, (_, i) => ({id: "ORD-" + (5000 + i * 7), status: ["paid", "paid", "refunded", "pending"][rnd(4)], cents: 500 + rnd(90000)}));
+const PER = 12; let p = 0;
+function show() {
+  next.disabled = true; rows.innerHTML = ""; info.textContent = "Loading...";
+  setTimeout(() => {
+    rows.innerHTML = all.slice(p * PER, (p + 1) * PER).map(o => `<tr class="order"><td class="id">${o.id}</td><td class="status">${o.status}</td><td class="total">${(o.cents / 100).toFixed(2)}</td></tr>`).join("");
+    info.textContent = `Page ${p + 1} of ${Math.ceil(all.length / PER)}`;
+    next.disabled = (p + 1) * PER >= all.length;
+  }, 800);
+}
+next.onclick = () => { p++; show(); };
+show();
+</script>
+</body>
+</html>

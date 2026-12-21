@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test login</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Test sign in (fake)</h1>
+<p>Demo only. Username <code>demo</code>, password <code>kernel-demo-pass</code>.</p>
+<form id="f"><label>Username <input id="username" autocomplete="off"></label>
+<label>Password <input id="password" type="password" autocomplete="off"></label>
+<button id="submit">Sign in</button></form><p id="status"></p>
+<script>
+const code = p => p + "-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, "0")).join("");
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  if (username.value === "demo" && password.value === "kernel-demo-pass") {
+    if (!localStorage.getItem("member_code")) localStorage.setItem("member_code", code("MEM"));
+    location.href = "account.html";
+  } else document.getElementById("status").textContent = "Wrong username or password";
+});
+</script>
+</body>
+</html>

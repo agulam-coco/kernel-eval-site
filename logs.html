@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Log generator</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Background job (fake)</h1><p id="status">running</p>
+<script>
+const code = p => p + "-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, "0")).join("");
+
+const steps = [["log","job started"],["error","payment batch failed " + code("E1")],["warn","retrying slowly"],
+  ["log","halfway"],["error","cache write refused " + code("E2")],["info","cleanup"],["error","report upload timed out " + code("E3")]];
+steps.forEach(([level, msg], i) => setTimeout(() => console[level](msg), 400 * (i + 1)));
+setTimeout(() => document.getElementById("status").textContent = "done", 400 * (steps.length + 2));
+</script>
+</body>
+</html>

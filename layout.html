@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Responsive page</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Responsive page (fake)</h1>
+<p>Layout: <span id="layout"></span></p>
+<button id="menu">Menu</button><nav id="nav"><a href="#">Docs</a> <a href="#">Pricing</a></nav>
+<p>Layout code: <span id="layout-code"></span></p>
+<style>#menu{display:none}@media(max-width:600px){#menu{display:inline-block}#nav{display:none}#nav.open{display:block}}</style>
+<script>
+const code = p => p + "-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, "0")).join("");
+
+const mobile = window.innerWidth <= 600, out = document.getElementById("layout-code");
+document.getElementById("layout").textContent = mobile ? "mobile" : "desktop";
+const value = code(mobile ? "MOB" : "DESK");
+if (mobile) menu.onclick = () => { nav.classList.add("open"); out.textContent = value; };
+else out.textContent = value;
+</script>
+</body>
+</html>
