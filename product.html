@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Product</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Product (fake)</h1><p>Price: <strong id="price">checking...</strong></p>
+<script src="lib.js"></script>
+<script>
+(() => {
+const r = rng(50 + Number(ID));
+const cents = 100 + r(9000);
+setTimeout(() => document.getElementById("price").textContent = "$" + (cents / 100).toFixed(2), 5000);
+})();
+</script>
+</body>
+</html>

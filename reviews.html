@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reviews</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}#feed{height:300px;overflow-y:auto;border:1px solid #ccc}</style>
+</head>
+<body>
+<h1>Customer reviews (fake)</h1><div id="feed"></div><p id="end"></p>
+<script src="lib.js"></script>
+<script>
+(() => {
+const r = rng(4), total = 40 + r(30);
+const all = Array.from({length: total}, (_, i) => ({n: i + 1, stars: 1 + r(5)}));
+let next = 0, busy = false;
+const feed = document.getElementById("feed");
+function more() {
+  if (busy || next >= total) return;
+  busy = true;
+  setTimeout(() => {
+    feed.innerHTML = all.slice(next, next + 10).map(x => `<div class="review" data-id="${x.n}" style="height:60px">Review ${x.n}: <span class="stars">${x.stars}</span> of 5 stars</div>`).join("");
+    next += 10; feed.scrollTop = 0; busy = false;
+    if (next >= total) document.getElementById("end").textContent = "End of reviews";
+  }, 500);
+}
+feed.addEventListener("scroll", () => { if (feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 20) more(); });
+more();
+})();
+</script>
+</body>
+</html>

@@ -12,11 +12,13 @@
 <h1>Orders (fake)</h1>
 <table><thead><tr><th>Order</th><th>Status</th><th>Total (USD)</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="info">Loading...</p><button id="next" disabled>Next page</button>
+<script src="lib.js"></script>
 <script>
+(() => {
 const code = p => p + "-" + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, "0")).join("");
 
-let seed = 4271; const rnd = n => (seed = (seed * 48271) % 2147483647) % n;
-const all = Array.from({length: 46}, (_, i) => ({id: "ORD-" + (5000 + i * 7), status: ["paid", "paid", "refunded", "pending"][rnd(4)], cents: 500 + rnd(90000)}));
+const rnd = rng(3);
+const all = Array.from({length: 40 + rnd(13)}, (_, i) => ({id: "ORD-" + (5000 + i * 7), status: ["paid", "paid", "refunded", "pending"][rnd(4)], cents: 500 + rnd(90000)}));
 const PER = 12; let p = 0;
 function show() {
   next.disabled = true; rows.innerHTML = ""; info.textContent = "Loading...";
@@ -28,6 +30,7 @@ function show() {
 }
 next.onclick = () => { p++; show(); };
 show();
+})();
 </script>
 </body>
 </html>

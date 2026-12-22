@@ -1,0 +1,32 @@
+{
+ "items": [
+  {
+   "sku": "A1",
+   "quantity": 101
+  },
+  {
+   "sku": "B2",
+   "quantity": 370
+  },
+  {
+   "sku": "C3",
+   "quantity": 5
+  },
+  {
+   "sku": "D4",
+   "quantity": 64
+  },
+  {
+   "sku": "E5",
+   "quantity": 248
+  },
+  {
+   "sku": "F6",
+   "quantity": 279
+  },
+  {
+   "sku": "G7",
+   "quantity": 166
+  }
+ ]
+}

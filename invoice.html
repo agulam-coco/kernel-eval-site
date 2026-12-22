@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invoice</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}body{margin:0;max-width:none}h1{margin:0;padding:1rem}.line{height:30px;padding-left:1rem}#foot{display:flex;height:200px}#foot div{flex:1}</style>
+</head>
+<body>
+<h1>Invoice (fake)</h1><div id="lines"></div><div id="foot"><div></div><div></div><div></div></div>
+<script src="lib.js"></script>
+<script>
+(() => {
+const r = rng(7);
+document.getElementById("lines").innerHTML = Array.from({length: 120}, (_, i) => `<div class="line">Line ${i + 1}: item ${1000 + r(9000)}</div>`).join("");
+for (const block of document.querySelectorAll("#foot div")) block.style.background = `rgb(${r(256)},${r(256)},${r(256)})`;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Order intake</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Order intake (fake)</h1>
+<form id="f"><label>Name <input id="name"></label> <label>Quantity <input id="quantity"></label> <button id="send">Submit</button></form>
+<p id="message"></p>
+<script src="lib.js"></script>
+<script>
+(() => {
+let attempts = 0, blockedUntil = 0;
+const message = document.getElementById("message");
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim(), qty = document.getElementById("quantity").value.trim();
+  if (!name || !qty) return;
+  message.textContent = "Sending...";
+  const limited = Date.now() < blockedUntil || ++attempts % 3 === 0;
+  if (limited) blockedUntil = Date.now() + 2000;
+  setTimeout(() => message.textContent = limited ? "Too many requests. Wait 2 seconds and submit again."
+    : "Confirmed " + name + ": OK-" + fnv(SEED + ":" + name + ":" + qty), 600);
+});
+})();
+</script>
+</body>
+</html>

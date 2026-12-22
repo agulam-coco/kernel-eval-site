@@ -28,7 +28,7 @@ function wire() {
   on("finish", () => {
     if (document.getElementById("ref-input").value.trim() !== ref || !document.getElementById("agree").checked)
       { document.getElementById("error").textContent = "Check the reference number and the box."; return; }
-    later(() => `<p id="done">Confirmed for ${data.name.replace(/[<>&]/g, "")} (${data.plan}). Confirmation code: <strong id="confirmation">${code("CONF")}</strong></p>`);
+    later(() => `<p id="done">Confirmed for ${data.name.replace(/[<>&]/g, "")} (${data.plan}). Confirmation code: <strong id="confirmation">${code("CONF-" + data.plan.toUpperCase())}</strong></p>`);
   });
 }
 later(step1);

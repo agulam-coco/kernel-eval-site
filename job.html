@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Job</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Job <span id="n"></span> (fake)</h1><p id="status">working...</p><p id="token"></p>
+<script src="lib.js"></script>
+<script>
+(() => {
+const r = rng(6), status_ = document.getElementById("status");
+const first = 1 + r(8), second = 1 + ((first - 1 + 1 + r(7)) % 8);
+document.getElementById("n").textContent = ID;
+if (Number(ID) !== first && Number(ID) !== second) setTimeout(() => {
+  status_.textContent = "done"; document.getElementById("token").textContent = "JOB-" + fnv(SEED + ":" + ID); }, 1000);
+})();
+</script>
+</body>
+</html>

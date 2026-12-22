@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sales report</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Sales report (fake)</h1><p id="state">Preparing...</p><button id="export" disabled>Export CSV</button>
+<script src="lib.js"></script>
+<script>
+(() => {
+const r = rng(1), regions = ["north", "south", "east", "west"];
+const rows = Array.from({length: 30 + r(20)}, (_, i) => `R-${1000 + i},${regions[r(4)]},${1 + r(500)}`);
+setTimeout(() => { state.textContent = rows.length + " rows ready"; document.getElementById("export").disabled = false; }, 1500);
+document.getElementById("export").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["id,region,units\n" + rows.join("\n") + "\n"], {type: "text/csv"}));
+  a.download = "report.csv"; document.body.appendChild(a); a.click(); a.remove();
+};
+})();
+</script>
+</body>
+</html>
