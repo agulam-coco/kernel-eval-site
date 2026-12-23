@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Records</title>
+<link rel="icon" href="data:,">
+<style>body{font:16px system-ui,sans-serif;margin:2rem;max-width:44rem}td,th{border:1px solid #ccc;padding:4px 10px}</style>
+</head>
+<body>
+<h1>Records archive (fake)</h1><p id="state">Preparing your archive...</p><p><a id="download" hidden>Download all records (zip)</a></p>
+<script src="lib.js"></script>
+<script>
+(() => {
+const link = document.getElementById("download");
+link.href = "export/records.zip?seed=" + SEED;
+const show = () => { link.hidden = false; document.getElementById("state").textContent = "Your archive is ready."; };
+const sw = navigator.serviceWorker;
+if (!sw) show();
+else sw.register("sw.js").then(async () => {
+  await sw.ready;
+  if (!sw.controller) await new Promise(ok => sw.addEventListener("controllerchange", ok, {once: true}));
+  show();
+}, show);   // the offline fake serves the download itself and can't register a worker
+})();
+</script>
+</body>
+</html>
